@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nelson Sant'Ana · projetos</title>
+<meta name="description" content="Apps, jogos e materiais de aula feitos por um professor: movimento, contemplação, teatro, trabalho, jogos em família e artes.">
+<meta name="theme-color" content="#f3efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icones/casa.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3efe8;--paper:#fffdf9;--ink:#2a2622;--muted:#6d655c;--line:#e0d8cc;
+  --sombra:0 1px 2px rgba(60,45,30,.06),0 6px 18px rgba(60,45,30,.07);
+  --serif:Fraunces,Georgia,serif;--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ouro:#b98a3a;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#181614;--paper:#221f1c;--ink:#efe9e0;--muted:#a9a096;--line:#38332e;--sombra:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+a{color:inherit}
+.pagina{max-width:880px;margin:0 auto;padding:48px 20px 40px}
+
+/* ---------- topo ---------- */
+.topo h1{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;font-size:clamp(38px,8vw,54px);line-height:1.05;margin:0}
+.topo .quem{margin:10px 0 0;font-size:19px;color:var(--muted);max-width:36em}
+.topo .quem b{color:var(--ink);font-weight:600}
+.redes{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.redes a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px 6px 11px;transition:border-color .15s}
+.redes a:hover{border-color:var(--ink)}
+.redes svg{width:17px;height:17px;flex:none}
+
+/* ---------- seções ---------- */
+section{margin-top:44px}
+.rot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 2px 14px}
+.rot h2{font-family:var(--serif);font-weight:600;font-size:26px;margin:0;letter-spacing:-.01em}
+.rot p{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- por onde começar ---------- */
+.comecar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.comecar button{font:inherit;font-size:15px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 13px;cursor:pointer}
+.comecar button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.comecar span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);align-self:center;margin-right:4px}
+
+/* ---------- cartões ---------- */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.cartao{position:relative;display:flex;gap:14px;align-items:flex-start;height:100%;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 16px 16px;box-shadow:var(--sombra);overflow:hidden;transition:transform .15s,opacity .2s,filter .2s}
+.cartao::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
+a.cartao:hover{transform:translateY(-2px)}
+a.cartao:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.cartao img{width:56px;height:56px;border-radius:13px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cartao h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.15;margin:0}
+.cartao .tema{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--c);margin:3px 0 5px}
+.cartao p{margin:0;font-size:15px;line-height:1.4;color:var(--muted)}
+.cartao .obra{display:inline-block;margin-top:8px;font-size:12px;border:1px dashed var(--line);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.grade.filtrando .cartao{opacity:.35;filter:saturate(.3)}
+.grade.filtrando .cartao.sim{opacity:1;filter:none;outline:2px solid var(--c);outline-offset:2px}
+@media (prefers-color-scheme:dark){.cartao .tema{filter:brightness(1.55) saturate(.9)}}
+
+.vazio{border:1px dashed var(--line);border-radius:16px;padding:22px 20px;color:var(--muted);text-align:center;font-size:15px}
+.vazio b{display:block;font-family:var(--serif);font-weight:600;font-size:18px;color:var(--ink);margin-bottom:2px}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:520px){.pagina{padding-top:34px}.cartao img{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="pagina">
+
+  <header class="topo">
+    <h1 id="nome"></h1>
+    <p class="quem" id="quem"></p>
+    <ul class="redes" id="redes" aria-label="Redes sociais"></ul>
+  </header>
+
+  <section aria-labelledby="t-apps">
+    <div class="rot"><h2 id="t-apps">Apps</h2><p>Funcionam no celular, instaláveis e sem conta</p></div>
+    <div class="comecar" id="comecar" role="group" aria-label="Por onde começar"><span>Por onde começar</span></div>
+    <ul class="grade" id="apps"></ul>
+  </section>
+
+  <section aria-labelledby="t-escola">
+    <div class="rot"><h2 id="t-escola">Projetos escolares</h2><p>Feitos com e para as turmas</p></div>
+    <ul class="grade" id="escola"></ul>
+  </section>
+
+  <footer>
+    <span id="assina"></span>
+    <span>Atualizado em <span id="atualizado"></span></span>
+  </footer>
+</main>
+
+<script>
+/* =====================================================================
+   DADOS DA PÁGINA — para mudar a página, mexa só aqui.
+   ===================================================================== */
+const PESSOA = {
+  nome: "Nelson Sant'Ana",
+  quem: "<b>Professor.</b> Faço apps, jogos e materiais para aprender, praticar e conviver.",
+  atualizado: "02/12/2026",
+};
+
+/* Redes sociais: preencha o endereço (url) para a rede aparecer.
+   Redes com url vazia ficam escondidas. A ordem aqui é a ordem na página. */
+const REDES = [
+  { rede: "instagram", rotulo: "Instagram", url: "" },
+  { rede: "youtube",   rotulo: "YouTube",   url: "" },
+  { rede: "tiktok",    rotulo: "TikTok",    url: "" },
+  { rede: "linkedin",  rotulo: "LinkedIn",  url: "" },
+  { rede: "email",     rotulo: "E-mail",    url: "" },   // ex.: "mailto:voce@exemplo.com"
+  { rede: "github",    rotulo: "GitHub",    url: "https://github.com/nelsonsntn" },
+];
+
+/* Apps da família. "para" liga o app aos botões de "Por onde começar". */
+const APPS = [
+  { id:"clareira",  nome:"Clareira",  cor:"#3d5a4a", tema:"Movimento",
+    texto:"Uma prática diária de movimento natural, sorteada em cartas. Sozinho ou com criança.",
+    url:"https://nelsonsntn.github.io/clareira/", para:["mexer"] },
+  { id:"mirante",   nome:"Mirante",   cor:"#7a5a2e", tema:"Contemplação",
+    texto:"Práticas contemplativas de várias tradições, para fazer com ou sem fé.",
+    url:"https://nelsonsntn.github.io/mirante/", para:["silencio"] },
+  { id:"coxia",     nome:"Coxia",     cor:"#B86E0E", tema:"Corpo e voz",
+    texto:"Um teatro vazio para ensaiar com o corpo: expressão, criatividade e descarga.",
+    url:"https://nelsonsntn.github.io/coxia/", para:["mexer","desabafar"] },
+  { id:"oficina",   nome:"Oficina",   cor:"#2f5d8a", tema:"Trabalho",
+    texto:"Ferramentas do ofício para o dia de trabalho, e um Plantão para as horas difíceis.",
+    url:"https://nelsonsntn.github.io/oficina/", para:["trabalho","desabafar"] },
+  { id:"varanda",   nome:"Varanda",   cor:"#a5492f", tema:"Jogos",
+    texto:"Jogos para a família e os amigos jogarem juntos, com o celular passando de mão em mão.",
+    url:"https://nelsonsntn.github.io/varanda/", para:["companhia"] },
+  { id:"claraboia", nome:"Claraboia", cor:"#5b4b8a", tema:"Belas artes",
+    texto:"Belas artes, aprendidas fazendo. Primeira sala: Desenho.",
+    url:"https://nelsonsntn.github.io/claraboia/", para:["maos"] },
+  { id:"galpao",    nome:"Galpão",    cor:"#4b5563", tema:"Artes mecânicas",
+    texto:"Ofícios de montar, consertar e inventar coisas que funcionam.",
+    url:"https://nelsonsntn.github.io/galpao/", para:["maos"], obra:"Em obra: recomeça pelas Engenhocas" },
+];
+
+const COMECAR = [
+  { id:"mexer",     rotulo:"Quero me mexer" },
+  { id:"silencio",  rotulo:"Quero silêncio" },
+  { id:"companhia", rotulo:"Quero companhia" },
+  { id:"maos",      rotulo:"Quero fazer com as mãos" },
+  { id:"trabalho",  rotulo:"Quero trabalhar melhor" },
+  { id:"desabafar", rotulo:"Preciso descarregar" },
+];
+
+/* Projetos escolares. Modelo de um item:
+   { nome:"Título", tema:"Filosofia · 2º ano", texto:"Uma linha sobre o projeto.",
+     url:"https://...", cor:"#6b4f3a", icone:"" }   // icone é opcional (caminho de imagem)
+*/
+const ESCOLA = [];
+
+/* =====================================================================
+   Daqui para baixo é o desenho da página.
+   ===================================================================== */
+const ICONES = {
+  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+  youtube:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
+  tiktok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.4 5 4.6"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg>',
+  email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  github:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>',
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+
+$("nome").textContent = PESSOA.nome;
+$("quem").innerHTML = PESSOA.quem;
+$("assina").textContent = PESSOA.nome + " · professor";
+$("atualizado").textContent = PESSOA.atualizado;
+document.title = PESSOA.nome + " · projetos";
+
+$("redes").innerHTML = REDES.filter(r => r.url).map(r => {
+  const fora = !r.url.startsWith("mailto:");
+  return `<li><a href="${esc(r.url)}"${fora ? ' target="_blank" rel="me noopener"' : ''}>${ICONES[r.rede] || ""}${esc(r.rotulo)}</a></li>`;
+}).join("");
+
+function cartao(p, icone) {
+  const img = icone ? `<img src="${esc(icone)}" alt="" width="56" height="56">` : "";
+  const corpo = `${img}<div><h3>${esc(p.nome)}</h3>${p.tema ? `<div class="tema">${esc(p.tema)}</div>` : ""}<p>${esc(p.texto)}</p>${p.obra ? `<span class="obra">${esc(p.obra)}</span>` : ""}</div>`;
+  const estilo = `style="--c:${esc(p.cor || "#6d655c")}"`;
+  return p.url
+    ? `<li><a class="cartao" data-id="${esc(p.id || "")}" ${estilo} href="${esc(p.url)}">${corpo}</a></li>`
+    : `<li><div class="cartao" ${estilo}>${corpo}</div></li>`;
+}
+
+$("apps").innerHTML = APPS.map(a => cartao(a, `icones/${a.id}.svg`)).join("");
+$("escola").outerHTML = ESCOLA.length
+  ? `<ul class="grade" id="escola">${ESCOLA.map(p => cartao(p, p.icone)).join("")}</ul>`
+  : `<div class="vazio"><b>Em breve</b>Os trabalhos das turmas vão aparecer aqui.</div>`;
+
+const grade = $("apps");
+COMECAR.forEach(c => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = c.rotulo; b.setAttribute("aria-pressed", "false");
+  b.onclick = () => {
+    const ligar = b.getAttribute("aria-pressed") !== "true";
+    $("comecar").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
+    grade.classList.toggle("filtrando", ligar);
+    grade.querySelectorAll(".cartao").forEach(el => {
+      const app = APPS.find(a => a.id === el.dataset.id);
+      el.classList.toggle("sim", ligar && app && app.para.includes(c.id));
+    });
+    if (ligar) b.setAttribute("aria-pressed", "true");
+  };
+  $("comecar").appendChild(b);
+});
+</script>
+</body>
+</html>

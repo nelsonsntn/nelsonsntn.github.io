@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <pattern id="riscas" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="40" height="40" fill="#3d5a4a"/><rect width="20" height="40" fill="#35503f"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#riscas)"/>
+  <circle cx="256" cy="262" r="178" fill="none" stroke="#fbf8f2" stroke-opacity=".28" stroke-width="10"/>
+  <g stroke="#fbf8f2" stroke-width="26" stroke-linecap="round" fill="none">
+    <path d="M256 196 L256 318"/>
+    <path d="M256 206 L196 160 L172 104"/>
+    <path d="M256 206 L316 160 L340 104"/>
+    <path d="M256 318 L218 372 L206 426"/>
+    <path d="M256 318 L294 372 L306 426"/>
+  </g>
+  <circle cx="256" cy="150" r="32" fill="#fbf8f2"/>
+  <path d="M150 436 H362" stroke="#fbf8f2" stroke-opacity=".45" stroke-width="10" stroke-linecap="round"/>
+</svg>
